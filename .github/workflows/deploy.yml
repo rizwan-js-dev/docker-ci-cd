@@ -67,5 +67,5 @@ jobs:
               -p 3000:3000 \
               -e PORT=${{ secrets.APP_PORT }} \
               -e APP_MESSAGE="${{ secrets.APP_MESSAGE }}" \
-              --restart unless-stopped \
+              --restart unless-stopped \ 
               ${{ secrets.DOCKERHUB_USERNAME }}/node-backend:latest
