@@ -62,10 +62,4 @@ jobs:
             docker pull ${{ secrets.DOCKERHUB_USERNAME }}/node-backend:latest
             docker stop my-node-app || true
             docker rm my-node-app || true
-            docker run -d \
-              --name my-node-app \
-              -p 3000:3000 \
-              -e PORT=${{ secrets.APP_PORT }} \
-              -e APP_MESSAGE="${{ secrets.APP_MESSAGE }}" \
-              --restart unless-stopped \ 
-              ${{ secrets.DOCKERHUB_USERNAME }}/node-backend:latest
+            docker run -d --name my-node-app -p 3000:3000 -e PORT=${{ secrets.APP_PORT }} -e APP_MESSAGE="${{ secrets.APP_MESSAGE }}" --restart unless-stopped ${{ secrets.DOCKERHUB_USERNAME }}/node-backend:latest
